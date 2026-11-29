@@ -1,15 +1,27 @@
 package queuedesk.reportGenerator;
 
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public class Generator {
-    //this gives end of the day summary
-    //pehle to we need to store the ticket id in a file
-    public void saveTicketIdInFile(String path){
+    public void saveTicketIdInFile(String path) throws IOException {
         //if the file does not exist then first create a file
         Path filePath = Paths.get(path);
 
+        try {
+            if (Files.notExists(filePath)) {
+                Files.createFile(filePath);
+            }
+            else{
+                //add/append to a JSON file
+                //cannot directly append to a json file - so that is this JSON wala is not correct here
+            }
+        }
+        catch (IOException e) {
+            throw new IOException("Cannot create a saveTicket file");
+        }
 
     }
     public void generateDailyReport(){
