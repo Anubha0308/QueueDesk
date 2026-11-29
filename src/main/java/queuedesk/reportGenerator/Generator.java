@@ -1,11 +1,15 @@
 package queuedesk.reportGenerator;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
 public class Generator {
     //this gives end of the day summary
     //pehle to we need to store the ticket id in a file
-    public void saveTicketIdInFile(){
-        //load the ticket id in a file
-        //append the ticket id in a file
+    public void saveTicketIdInFile(String path){
+        //if the file does not exist then first create a file
+        Path filePath = Paths.get(path);
+
 
     }
     public void generateDailyReport(){

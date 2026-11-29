@@ -8,7 +8,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3d0137b0-4277-430d-954b-b69e82b54132" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/src/main/java/queuedesk/TicketManager/Ticket.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/queuedesk/TicketManager/Ticket.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/queuedesk/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/queuedesk/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/queuedesk/reportGenerator/Generator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/queuedesk/reportGenerator/Generator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/queuedesk/service/TicketService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/queuedesk/service/TicketService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,6 +38,19 @@
 }</component>
   <component name="ProjectId" id="3JN6xzfNoBCTZlNTsMIslbbN5Lm" />
   <component name="ProjectSessionTemplates">
+    <option name="inlineTemplate">
+      <template>
+        <option name="modeId" value="Agent" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_id" />
+            <option name="modelValue" value="auto" />
+          </model>
+        </option>
+        <option name="targetType" value="BACKGROUND" />
+        <option name="worktreeMode" value="WORKSPACE" />
+      </template>
+    </option>
     <option name="panelTemplate">
       <template>
         <option name="modeId" value="Agent" />

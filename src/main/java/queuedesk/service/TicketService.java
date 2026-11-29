@@ -27,4 +27,8 @@ public class TicketService {
         }
     }
 
+    public void saveToFile(List<Ticket> tickets, String pathToSavedTicketsFile) {
+        //ye generator package ko dega
+
+    }
 }

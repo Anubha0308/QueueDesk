@@ -3,6 +3,7 @@ package queuedesk;
 import queuedesk.TicketManager.Ticket;
 import queuedesk.expectionPackage.InvalidTicketDataException;
 import queuedesk.loader.TicketFileLoader;
+import queuedesk.reportGenerator.Generator;
 import queuedesk.service.TicketService;
 import queuedesk.ticketRepository.Repository;
 
@@ -79,6 +80,7 @@ public class Main {
         //how do we generate report , on what basis we generate report
         //separation of concerns
         List<Ticket> tickets = null;
+
         TicketService ticketService = new TicketService();
         String pathToTicketsFile = "src/main/java/queuedesk/tickets.txt";
         try {
@@ -91,6 +93,12 @@ public class Main {
             System.out.println("Error: No tickets loaded.");
         }
         else ticketService.createRepository(ticketRepository, tickets);
+        //call the saveToFile and report Generator from here
+        Generator reportGenerator = new Generator();
+        String pathToSavedTicketsFile = "src/main/java/queuedesk/savedTickets.json";
+        ticketService.saveToFile(tickets, pathToSavedTicketsFile, reportGenerator);
+        //i think for this we would also need the updatedTime of when the ticket was updated
+
 
         return;
     }
