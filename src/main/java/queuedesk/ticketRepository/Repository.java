@@ -6,15 +6,18 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class Repository<T extends Ticket> implements TicketSink<T> {
-    private List<T> list = new ArrayList<>();
+    private List<T> list = null;
     //repository has a list of type subclasses of class Ticket
     //should these methods be made static rather than
+    public Repository(){
+        this.list = new ArrayList<>();
+    }
     public void add(T item){
         list.add(item);
     }
     public List<T> getAll(){
-        List<T> newList = new ArrayList<T>(list);//this creates a copy of list
-        return newList;
+        //this creates a copy of list
+        return new ArrayList<T>(list);
     }
 
     //now wherever we are calling this method we need to catch this exception in catch block there
