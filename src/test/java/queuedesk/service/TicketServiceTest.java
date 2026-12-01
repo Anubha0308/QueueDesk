@@ -10,7 +10,7 @@ import queuedesk.TicketManager.BugTicket;
 import queuedesk.TicketManager.Priority;
 import queuedesk.TicketManager.Severity;
 import queuedesk.TicketManager.Ticket;
-import queuedesk.ticketRepository.TicketSink;
+import queuedesk.ticketRepository.Repository;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -28,7 +28,7 @@ class TicketServiceTest {
 
     // Mocking an interface avoids Byte Buddy trying to instrument the concrete Repository class.
     @Mock
-    private TicketSink<Ticket> ticketSink;
+    private Repository<Ticket> repository;
 
     private TicketService ticketService;
 
@@ -62,18 +62,18 @@ class TicketServiceTest {
         ticketService.loadFile(ticketFile.toString());
 
         //TicketService adds each loaded ticket to the mock boundary.
-        ticketService.createRepository(ticketSink);
+        ticketService.createRepository(repository);
 
         //Mockito verifies that both tickets reached the repository boundary.
-        verify(ticketSink, times(2)).add(any(Ticket.class));
+        verify(repository, times(2)).add(any(Ticket.class));
     }
 
     @Test
     void createRepository_shouldDoNothingWhenNoTicketsWereLoaded() {
         //Calling createRepository before loadFile represents the empty initial state.
-        ticketService.createRepository(ticketSink);
+        ticketService.createRepository(repository);
 
-        verifyNoInteractions(ticketSink);
+        verifyNoInteractions(repository);
     }
 
     @Test

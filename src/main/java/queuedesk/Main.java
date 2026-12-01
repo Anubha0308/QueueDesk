@@ -2,10 +2,9 @@ package queuedesk;
 
 import queuedesk.TicketManager.Ticket;
 import queuedesk.expectionPackage.InvalidTicketDataException;
-import queuedesk.loader.TicketFileLoader;
 import queuedesk.reportGenerator.Generator;
 import queuedesk.service.TicketService;
-import queuedesk.ticketRepository.Repository;
+import queuedesk.ticketRepository.TicketRepository;
 
 import java.util.List;
 import java.util.Scanner;
@@ -88,7 +87,7 @@ public class Main {
         } catch (InvalidTicketDataException e) {
             System.out.println("Error loading tickets file: " + e.getMessage());
         }
-        Repository<Ticket> ticketRepository = new Repository<>();
+        TicketRepository<Ticket> ticketRepository = new TicketRepository<>();
         if(tickets == null) {
             System.out.println("Error: No tickets loaded.");
         }
