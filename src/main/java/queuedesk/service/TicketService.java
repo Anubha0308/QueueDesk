@@ -15,9 +15,7 @@ public class TicketService {
     public List<Ticket> loadFile(String pathToTicketsFile) throws InvalidTicketDataException {
         return TicketFileLoader.load(pathToTicketsFile);
     }
-    //now create a repository from the tickets obtained above
-    //repository me we have private list of ticket ke objects
-    //this should not be like this object to pass hona chahiye
+
     public void createRepository(Repository<Ticket> ticketRepository, List<Ticket> tickets) {
         if(tickets==null){
             throw new IllegalStateException("Tickets have not been loaded. Please load tickets before creating a repository.");

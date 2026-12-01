@@ -7,8 +7,7 @@ import java.util.stream.Collectors;
 
 public class TicketRepository<T extends Ticket> implements Repository<T> {
     private List<T> list = null;
-    //repository has a list of type subclasses of class Ticket
-    //should these methods be made static rather than
+
     public TicketRepository(){
         this.list = new ArrayList<>();
     }
@@ -48,7 +47,6 @@ public class TicketRepository<T extends Ticket> implements Repository<T> {
     public static PriorityQueue<Ticket> ticketPriorityQueue = new PriorityQueue<>(TicketComparator.ticketComparatorFirst);
 
     public static <T extends Ticket> T oldest(List<T> tickets){
-        //may be jo sabse purana ticket ho usko return karna
         int size=tickets.size();
         if(size==0){
             return null;

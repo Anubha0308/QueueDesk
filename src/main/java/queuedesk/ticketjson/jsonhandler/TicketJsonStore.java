@@ -15,7 +15,7 @@ import java.util.List;
 public class TicketJsonStore {
     //this has the save and the load methods for the tickets
     //we save and load from a JSON file
-    void save (List <Ticket> tickets, Path filePath) throws InvalidTicketDataException {
+    private void save (List <Ticket> tickets, Path filePath) throws InvalidTicketDataException {
         File file = filePath.toFile();
         try {
             JacksonConfig.MAPPER.writeValue(file, tickets);
@@ -34,6 +34,15 @@ public class TicketJsonStore {
         }
         catch (IOException e) {
             throw new InvalidTicketDataException("Error processing ticket data from JSON");
+        }
+    }
+
+    public void saveTicketsToJsonFile(List<Ticket> tickets, String pathToSavedTicketsFile) {
+        Path filePath = Path.of(pathToSavedTicketsFile);
+        try {
+            save(tickets, filePath);
+        } catch (InvalidTicketDataException e) {
+            System.err.println("Error saving tickets to JSON file: " + e.getMessage());
         }
     }
 }

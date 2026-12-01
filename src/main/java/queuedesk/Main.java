@@ -5,6 +5,7 @@ import queuedesk.expectionPackage.InvalidTicketDataException;
 import queuedesk.reportGenerator.Generator;
 import queuedesk.service.TicketService;
 import queuedesk.ticketRepository.TicketRepository;
+import queuedesk.ticketjson.jsonhandler.TicketJsonStore;
 
 import java.util.List;
 import java.util.Scanner;
@@ -93,12 +94,14 @@ public class Main {
         }
         else ticketService.createRepository(ticketRepository, tickets);
         //call the saveToFile and report Generator from here
-        Generator reportGenerator = new Generator();
+//        Generator reportGenerator = new Generator();
+//        String pathToSavedTicketsFile = "src/main/java/queuedesk/savedTickets.json";
+//        ticketService.saveToFile(tickets, pathToSavedTicketsFile, reportGenerator);
+        //i think for this we would also need the updatedTime of when the ticket was update
+
+        TicketJsonStore ticketJsonStore = new TicketJsonStore();
         String pathToSavedTicketsFile = "src/main/java/queuedesk/savedTickets.json";
-        ticketService.saveToFile(tickets, pathToSavedTicketsFile, reportGenerator);
-        //i think for this we would also need the updatedTime of when the ticket was updated
-
-
+        ticketJsonStore.saveTicketsToJsonFile(tickets, pathToSavedTicketsFile);
         return;
     }
 }

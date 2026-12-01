@@ -35,11 +35,11 @@ public class TicketAnalytics {
                 .mapToDouble(Ticket:: estimateEffortHours).average();
     }
 
-    public OptionalDouble totalEffortHours(List<Ticket> ticktets) {
-        if(ticktets.isEmpty()) {
+    public OptionalDouble totalEffortHours(List<Ticket> tickets) {
+        if(tickets.isEmpty()) {
             return OptionalDouble.empty();
         }
-        return OptionalDouble.of(ticktets.stream()
+        return OptionalDouble.of(tickets.stream()
                 .mapToDouble(Ticket::estimateEffortHours)
                 .sum());
     }
