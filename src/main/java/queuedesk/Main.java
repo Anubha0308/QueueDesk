@@ -67,16 +67,20 @@ public class Main {
             System.out.println("No tickets loaded.");
             return;
         }
-        ticketService.createRepository(tickets);
+        try{
+            ticketService.createRepository(tickets);
+        } catch (IllegalStateException e) {
+            System.out.println("Error creating repository: " + e.getMessage());
+        }
+
         //call the saveToFile and report Generator from here
 //        Generator reportGenerator = new Generator();
 //        String pathToSavedTicketsFile = "src/main/java/queuedesk/savedTickets.json";
 //        ticketService.saveToFile(tickets, pathToSavedTicketsFile, reportGenerator);
         //i think for this we would also need the updatedTime of when the ticket was update
-
-        TicketJsonStore ticketJsonStore = new TicketJsonStore();
+        ticketService.createJsonHandler();
         String pathToSavedTicketsFile = "src/main/java/queuedesk/savedTickets.json";
-        ticketJsonStore.saveTicketsToJsonFile(tickets, pathToSavedTicketsFile);
+        ticketService.saveTicketsToJsonFile(tickets, pathToSavedTicketsFile);
         return;
     }
 }
