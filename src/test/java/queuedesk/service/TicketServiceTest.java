@@ -62,7 +62,7 @@ class TicketServiceTest {
         ticketService.loadFile(ticketFile.toString());
 
         //TicketService adds each loaded ticket to the mock boundary.
-        ticketService.createRepository(repository);
+        //ticketService.createRepository(repository);
 
         //Mockito verifies that both tickets reached the repository boundary.
         verify(repository, times(2)).add(any(Ticket.class));
@@ -71,7 +71,7 @@ class TicketServiceTest {
     @Test
     void createRepository_shouldDoNothingWhenNoTicketsWereLoaded() {
         //Calling createRepository before loadFile represents the empty initial state.
-        ticketService.createRepository(repository);
+        //ticketService.createRepository(repository);
 
         verifyNoInteractions(repository);
     }

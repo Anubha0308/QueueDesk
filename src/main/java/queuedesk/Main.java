@@ -37,8 +37,7 @@ public class Main {
             if((initialTicketNumber+i)%5==0) VIP+=1;
             if((initialTicketNumber+i)%10==0) priorityRecheck+=1;
         }
-        simulatorResult result= new simulatorResult(served,VIP,priorityRecheck);
-        return result;
+        return new simulatorResult(served,VIP,priorityRecheck);
     }
 
     public static void main(String[] args) {
@@ -53,46 +52,22 @@ public class Main {
         result.printResult();
 
         //once we have to create mapper
-
-        //all the three classes extend the ticket class and
-        //bugticket and accessRequestTicket implements escalatable also
-//        List<Ticket> tickets = List.of();//rn empty list
-//        String path="src/main/java/queuedesk/tickets.txt";
-//        try{
-//
-//            tickets = TicketFileLoader.load(path);
-//            for(Ticket ticket:tickets){
-//                System.out.println(ticket.getId());
-//                System.out.println(ticket.getTitle());
-//                System.out.println(ticket.getDescription());
-//            }
-//        }
-//        catch(Exception e){
-//            System.out.println(e.getMessage());
-//        }
-        //we may use this tickets list to create a repository and then to generate a report
-        //repository is common for all three subclasses - rn considering this
-//        Repository<Ticket> repository = new Repository<Ticket>(); //earlier did not mention the Ticket because this repository is generic
-//        for(Ticket ticket : tickets) {
-//            repository.add(ticket);//the list in repository is private
-//        }
-        //repository is the store
-        //how do we generate report , on what basis we generate report
         //separation of concerns
-        List<Ticket> tickets = null;
 
-        TicketService ticketService = new TicketService();
+        TicketService ticketService = new TicketService();//created an object of TicketService class
+        List<Ticket> tickets = null;
         String pathToTicketsFile = "src/main/java/queuedesk/tickets.txt";
         try {
             tickets = ticketService.loadFile(pathToTicketsFile);
         } catch (InvalidTicketDataException e) {
             System.out.println("Error loading tickets file: " + e.getMessage());
         }
-        TicketRepository<Ticket> ticketRepository = new TicketRepository<>();
-        if(tickets == null) {
-            System.out.println("Error: No tickets loaded.");
+        //now we will use tickets List obtained from loadFile to create a repository and add tickets to it
+        if(tickets == null || tickets.isEmpty()) {
+            System.out.println("No tickets loaded.");
+            return;
         }
-        else ticketService.createRepository(ticketRepository, tickets);
+        ticketService.createRepository(tickets);
         //call the saveToFile and report Generator from here
 //        Generator reportGenerator = new Generator();
 //        String pathToSavedTicketsFile = "src/main/java/queuedesk/savedTickets.json";
