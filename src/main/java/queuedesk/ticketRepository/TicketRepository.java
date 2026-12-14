@@ -2,18 +2,50 @@ package queuedesk.ticketRepository;
 import queuedesk.TicketManager.Ticket;
 import queuedesk.expectionPackage.TicketNotFoundException;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Path;
 import java.util.*;
 import java.util.stream.Collectors;
 
+//idhar par file bana kar kar dena hai
 public class TicketRepository<T extends Ticket> implements Repository<T> {
-    private List<T> list = null;
-
+    private final List<T> list;
+    private final TicketCsvStore csvStore;
+    //persistence - idhar par hi csv ka logic karna hai
     public TicketRepository(){
         this.list = new ArrayList<>();
+        this.csvStore = null;
     }
+
+    public TicketRepository(Path csvPath, Class<T> ticketType) {
+        this.csvStore = new TicketCsvStore(csvPath);
+        try {
+            this.list = csvStore.loadAll().stream()
+                    .map(ticketType::cast)
+                    .collect(Collectors.toCollection(ArrayList::new));
+        } catch (IOException e) {
+            throw new UncheckedIOException("Unable to load tickets from CSV: " + csvPath, e);
+        }
+    }
+
     public void add(T item){
+        item.markUpdated();
+        //this method should add single item to the csv file and not the whole list
+        //so we also need to check if the item already exists in the list , if it does not exist then we can add it to the list
+
+        list.removeIf(ticket -> ticket.getId() == item.getId());
         list.add(item);
+        if (csvStore != null) {
+            try {
+                csvStore.saveAll(list);
+            } catch (IOException e) {
+                throw new UncheckedIOException("Unable to save tickets to CSV: " + csvStore.getPath(), e);
+            }
+        }
     }
+
+    @Override
     public List<T> getAll(){
         //this creates a copy of list
         return new ArrayList<T>(list);

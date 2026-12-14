@@ -1,9 +1,14 @@
 package queuedesk.reportGenerator;
 
+import queuedesk.TicketManager.Ticket;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Objects;
 
 public class Generator {
     public void saveTicketIdInFile(String path) throws IOException {
@@ -24,11 +29,12 @@ public class Generator {
         }
 
     }
-    public void generateDailyReport(){
-        //we should have the history of the tickets ??
-        //how to come with approach for this assignment
-        //explore a  little bit of how to put objects in a file or database whatever
-
+    public List<Ticket> generateDailyReport(List<Ticket> tickets, LocalDate date) {
+        Objects.requireNonNull(tickets, "tickets must not be null");
+        Objects.requireNonNull(date, "date must not be null");
+        return tickets.stream()
+                .filter(ticket -> ticket.getUpdatedAt().toLocalDate().equals(date))
+                .toList();
     }
 }
 //add a method in main/ticketservice

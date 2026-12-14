@@ -2,10 +2,7 @@ package queuedesk;
 
 import queuedesk.TicketManager.Ticket;
 import queuedesk.expectionPackage.InvalidTicketDataException;
-import queuedesk.reportGenerator.Generator;
 import queuedesk.service.TicketService;
-import queuedesk.ticketRepository.TicketRepository;
-import queuedesk.ticketjson.jsonhandler.TicketJsonStore;
 
 import java.util.List;
 import java.util.Scanner;
@@ -33,6 +30,7 @@ public class Main {
         int served=0, priorityRecheck=0, VIP=0;
         for(int i=1;i<=numberOfCustomers;i++){
             System.out.printf("Now serving ticket %s\n",i);
+            //what is this i here
             served+=1;
             if((initialTicketNumber+i)%5==0) VIP+=1;
             if((initialTicketNumber+i)%10==0) priorityRecheck+=1;
@@ -73,14 +71,7 @@ public class Main {
             System.out.println("Error creating repository: " + e.getMessage());
         }
 
-        //call the saveToFile and report Generator from here
-//        Generator reportGenerator = new Generator();
-//        String pathToSavedTicketsFile = "src/main/java/queuedesk/savedTickets.json";
-//        ticketService.saveToFile(tickets, pathToSavedTicketsFile, reportGenerator);
-        //i think for this we would also need the updatedTime of when the ticket was update
-        ticketService.createJsonHandler();
-        String pathToSavedTicketsFile = "src/main/java/queuedesk/savedTickets.json";
-        ticketService.saveTicketsToJsonFile(tickets, pathToSavedTicketsFile);
+        // TicketService persists repository changes to the ticket CSV.
         return;
     }
 }

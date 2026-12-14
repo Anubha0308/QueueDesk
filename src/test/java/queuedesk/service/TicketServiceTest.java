@@ -2,33 +2,22 @@ package queuedesk.service;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 import queuedesk.TicketManager.BugTicket;
 import queuedesk.TicketManager.Priority;
 import queuedesk.TicketManager.Severity;
 import queuedesk.TicketManager.Ticket;
-import queuedesk.ticketRepository.Repository;
+import queuedesk.ticketRepository.TicketCsvStore;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-// MockitoExtension creates objects declared with @Mock.
-@ExtendWith(MockitoExtension.class)
 class TicketServiceTest {
-
-    // Mocking an interface avoids Byte Buddy trying to instrument the concrete Repository class.
-    @Mock
-    private Repository<Ticket> repository;
 
     private TicketService ticketService;
 
@@ -39,7 +28,7 @@ class TicketServiceTest {
     void setUp() {
         //each test should start with a fresh TicketService object
         //this prevents one test from affecting another through previously loaded tickets or other mutable state
-        ticketService = new TicketService();
+        ticketService = new TicketService(tempDirectory.resolve("tickets.csv"));
     }
 
     @Test
@@ -59,21 +48,22 @@ class TicketServiceTest {
         Files.writeString(ticketFile,
                 "BUG|First|First description|HIGH|Asha|LOW|Step one\n" +
                 "BUG|Second|Second description|MEDIUM|Ravi|MEDIUM|Step two\n");
-        ticketService.loadFile(ticketFile.toString());
+        List<Ticket> tickets = ticketService.loadFile(ticketFile.toString());
+        ticketService.createRepository(tickets);
 
         //TicketService adds each loaded ticket to the mock boundary.
         //ticketService.createRepository(repository);
 
         //Mockito verifies that both tickets reached the repository boundary.
-        verify(repository, times(2)).add(any(Ticket.class));
+        assertEquals(2, new TicketCsvStore(tempDirectory.resolve("tickets.csv")).loadAll().size());
     }
 
     @Test
-    void createRepository_shouldDoNothingWhenNoTicketsWereLoaded() {
+    void createRepository_shouldRejectWhenTicketsWereNotLoaded() {
         //Calling createRepository before loadFile represents the empty initial state.
         //ticketService.createRepository(repository);
 
-        verifyNoInteractions(repository);
+        assertThrows(IllegalStateException.class, () -> ticketService.createRepository(null));
     }
 
     @Test

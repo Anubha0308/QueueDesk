@@ -42,6 +42,10 @@ public abstract class Ticket implements Comparable<Ticket>{
     @Builder.Default
     private LocalDateTime createdAt=LocalDateTime.now();
 
+    @Setter(AccessLevel.NONE)
+    @Builder.Default
+    private LocalDateTime updatedAt=LocalDateTime.now();
+
     //always at the time of ticket creation we do not know the assignee
     private String assignee = null;//logic wise intially assignee null hi hoga na jab ticket create hoga ig
     @Setter(AccessLevel.NONE)
@@ -85,6 +89,14 @@ public abstract class Ticket implements Comparable<Ticket>{
 
     static int totalCreated(){
         return nextId;
+    }
+
+    public void markUpdated() {
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    public static void ensureNextIdAfter(int id) {
+        nextId = Math.max(nextId, id + 1);
     }
 
     @Override
