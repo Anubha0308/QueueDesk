@@ -18,6 +18,7 @@ public class TicketRepository<T extends Ticket> implements Repository<T> {
         this.csvStore = null;
     }
 
+    //when we make object of ticketRepository then all tickets in csv file comes in list
     public TicketRepository(Path csvPath, Class<T> ticketType) {
         this.csvStore = new TicketCsvStore(csvPath);
         try {
@@ -31,16 +32,12 @@ public class TicketRepository<T extends Ticket> implements Repository<T> {
 
     public void add(T item){
         item.markUpdated();
-        //this method should add single item to the csv file and not the whole list
-        //so we also need to check if the item already exists in the list , if it does not exist then we can add it to the list
-
-        list.removeIf(ticket -> ticket.getId() == item.getId());
-        list.add(item);
+       //this single item should be added to the csv file
         if (csvStore != null) {
             try {
-                csvStore.saveAll(list);
+                csvStore.save(item);
             } catch (IOException e) {
-                throw new UncheckedIOException("Unable to save tickets to CSV: " + csvStore.getPath(), e);
+                throw new UncheckedIOException("Unable to save ticket to CSV: " + csvStore.getPath(), e);
             }
         }
     }

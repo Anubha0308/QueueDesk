@@ -29,8 +29,7 @@ public class Main {
 
         int served=0, priorityRecheck=0, VIP=0;
         for(int i=1;i<=numberOfCustomers;i++){
-            System.out.printf("Now serving ticket %s\n",i);
-            //what is this i here
+            System.out.printf("Now serving ticket %s\n",i+initialTicketNumber);
             served+=1;
             if((initialTicketNumber+i)%5==0) VIP+=1;
             if((initialTicketNumber+i)%10==0) priorityRecheck+=1;
@@ -66,12 +65,24 @@ public class Main {
             return;
         }
         try{
-            ticketService.createRepository(tickets);
+            ticketService.addToRepository(tickets);
         } catch (IllegalStateException e) {
             System.out.println("Error creating repository: " + e.getMessage());
         }
-
-        // TicketService persists repository changes to the ticket CSV.
+        List<Ticket> dailyReport = null;
+        try {
+            dailyReport = ticketService.generateDailyReport(java.time.LocalDate.now());
+        } catch (IllegalStateException e) {
+            System.out.println("Error generating daily report: " + e.getMessage());
+        }
+        if(dailyReport != null && !dailyReport.isEmpty()) {
+            System.out.println("These all tickets are updated and handled today:");
+            for (Ticket ticket : dailyReport) {
+                System.out.println(ticket);
+            }
+        } else {
+            System.out.println("No tickets found for today's report.");
+        }
         return;
     }
 }

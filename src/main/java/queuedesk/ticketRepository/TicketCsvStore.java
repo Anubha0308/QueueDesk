@@ -35,6 +35,8 @@ public class TicketCsvStore {
             "escalated", "escalationLevel", "votes", "businessJustification", "accessLevel",
             "systemName"
     };
+    //.get()
+    //Finalizes configuration and returns immutable CSVFormat instance
     private static final CSVFormat READ_FORMAT = CSVFormat.DEFAULT.builder()
             .setHeader()
             .setSkipHeaderRecord(true)
@@ -88,7 +90,36 @@ public class TicketCsvStore {
             throw e.getCause();
         }
     }
+    //ideally we should put a check to see if the ticket with the same id already exists in the csv file or not
 
+    //what if we want to save a single ticket
+    public void save(Ticket ticket) throws IOException {
+        Path parent = path.toAbsolutePath().getParent();
+        if (parent != null) {
+            Files.createDirectories(parent);
+        }
+        List<Ticket> tickets = loadAll();
+        //check if the ticket with the same id already exists in the csv file or not
+        for (Ticket ticket1 : tickets) {
+            if (ticket1.getId() == ticket.getId()) {
+                throw new IllegalArgumentException("Ticket with ID " + ticket.getId() + " already exists in the CSV file.");
+            }
+        }
+
+        try (BufferedWriter writer = Files.newBufferedWriter(
+                path,
+                StandardCharsets.UTF_8,
+                StandardOpenOption.CREATE,
+                StandardOpenOption.APPEND);
+             CSVPrinter printer = new CSVPrinter(writer, WRITE_FORMAT)) {
+                            printer.printRecord(toRecord(ticket));
+                        } catch (IOException e) {
+                            throw new UncheckedIOException(e);
+                        }
+        catch (UncheckedIOException e) {
+            throw e.getCause();
+        }
+    }
     private List<String> toRecord(Ticket ticket) {
         List<String> row = new ArrayList<>(Arrays.asList(
                 ticketType(ticket),

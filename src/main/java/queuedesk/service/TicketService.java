@@ -35,7 +35,7 @@ public class TicketService {
         return TicketFileLoader.load(pathToTicketsFile);
     }
 
-    public void createRepository(List<Ticket> tickets) {
+    public void addToRepository(List<Ticket> tickets) {
         if (tickets == null) {
             throw new IllegalStateException("Tickets have not been loaded. Please load tickets before creating a repository.");
         }
@@ -49,12 +49,6 @@ public class TicketService {
         }
     }
 
-    public void updateTicket(Ticket ticket) {
-        if (ticketRepository == null) {
-            throw new IllegalStateException("Repository has not been created.");
-        }
-        ticketRepository.add(ticket);
-    }
 
     public List<Ticket> generateDailyReport(LocalDate date) {
         if (ticketRepository == null) {
