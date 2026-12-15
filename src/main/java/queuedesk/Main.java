@@ -69,19 +69,15 @@ public class Main {
         } catch (IllegalStateException e) {
             System.out.println("Error creating repository: " + e.getMessage());
         }
-        List<Ticket> dailyReport = null;
         try {
-            dailyReport = ticketService.generateDailyReport(java.time.LocalDate.now());
+            ticketService.generateDailyReport(java.time.LocalDate.now());
         } catch (IllegalStateException e) {
             System.out.println("Error generating daily report: " + e.getMessage());
         }
-        if(dailyReport != null && !dailyReport.isEmpty()) {
-            System.out.println("These all tickets are updated and handled today:");
-            for (Ticket ticket : dailyReport) {
-                System.out.println(ticket);
-            }
-        } else {
-            System.out.println("No tickets found for today's report.");
+        try {
+            System.out.println("Ticket counts by priority: " + ticketService.countTicketsByPriority());
+        } catch (IllegalStateException e) {
+            System.out.println("Error analyzing tickets: " + e.getMessage());
         }
         return;
     }

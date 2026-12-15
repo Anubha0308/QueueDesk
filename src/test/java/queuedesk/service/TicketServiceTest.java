@@ -12,6 +12,7 @@ import queuedesk.ticketRepository.TicketCsvStore;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -43,13 +44,13 @@ class TicketServiceTest {
     }
 
     @Test
-    void createRepository_shouldAddEveryLoadedTicket() throws Exception {
+    void addToRepository_shouldAddEveryLoadedTicket() throws Exception {
         Path ticketFile = tempDirectory.resolve("tickets.txt");
         Files.writeString(ticketFile,
                 "BUG|First|First description|HIGH|Asha|LOW|Step one\n" +
                 "BUG|Second|Second description|MEDIUM|Ravi|MEDIUM|Step two\n");
         List<Ticket> tickets = ticketService.loadFile(ticketFile.toString());
-        ticketService.createRepository(tickets);
+        ticketService.addToRepository(tickets);
 
         //TicketService adds each loaded ticket to the mock boundary.
         //ticketService.createRepository(repository);
@@ -59,11 +60,20 @@ class TicketServiceTest {
     }
 
     @Test
-    void createRepository_shouldRejectWhenTicketsWereNotLoaded() {
-        //Calling createRepository before loadFile represents the empty initial state.
-        //ticketService.createRepository(repository);
+    void addToRepository_shouldRejectWhenTicketsWereNotLoaded() {
+        assertThrows(IllegalStateException.class, () -> ticketService.addToRepository(null));
+    }
 
-        assertThrows(IllegalStateException.class, () -> ticketService.createRepository(null));
+    @Test
+    void countTicketsByPriority_shouldAnalyzeRepositoryTickets() throws Exception {
+        Path ticketFile = tempDirectory.resolve("tickets.txt");
+        Files.writeString(ticketFile,
+                "BUG|First|First description|HIGH|Asha|LOW|Step one\n" +
+                "BUG|Second|Second description|MEDIUM|Ravi|MEDIUM|Step two\n");
+        ticketService.addToRepository(ticketService.loadFile(ticketFile.toString()));
+
+        assertEquals(Map.of(Priority.HIGH, 1L, Priority.MEDIUM, 1L),
+                ticketService.countTicketsByPriority());
     }
 
     @Test

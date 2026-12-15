@@ -83,8 +83,7 @@ public abstract class Ticket implements Comparable<Ticket>{
     public long ageInHours(){
         LocalDateTime currentTime= LocalDateTime.now();
         Duration duration= Duration.between(this.createdAt,currentTime);
-        long hours=duration.toHours();
-        return hours;
+        return duration.toHours();
     }
 
     static int totalCreated(){
