@@ -11,6 +11,7 @@ import queuedesk.ticketRepository.TicketCsvStore;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.List;
 import java.util.Map;
 
@@ -74,6 +75,27 @@ class TicketServiceTest {
 
         assertEquals(Map.of(Priority.HIGH, 1L, Priority.MEDIUM, 1L),
                 ticketService.countTicketsByPriority());
+    }
+
+    @Test
+    void csvStore_shouldWriteOneHeaderAndIgnoreHeadersAlreadyAppended() throws Exception {
+        Path csvPath = tempDirectory.resolve("tickets.csv");
+        TicketCsvStore store = new TicketCsvStore(csvPath);
+        store.save(BugTicket.builder()
+                .title("First").description("First description").requester("Asha")
+                .severity(Severity.LOW).build());
+        store.save(BugTicket.builder()
+                .title("Second").description("Second description").requester("Ravi")
+                .severity(Severity.MEDIUM).build());
+
+        assertEquals(1L, Files.readAllLines(csvPath).stream()
+                .filter(line -> line.startsWith("type,id,title,"))
+                .count());
+        assertEquals(2, store.loadAll().size());
+
+        String header = Files.readAllLines(csvPath).getFirst();
+        Files.writeString(csvPath, header + System.lineSeparator(), StandardOpenOption.APPEND);
+        assertEquals(2, store.loadAll().size());
     }
 
     @Test

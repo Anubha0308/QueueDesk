@@ -28,7 +28,7 @@ public class Main {
     public static simulatorResult queueNumberSimulator(int initialTicketNumber,int numberOfCustomers){
 
         int served=0, priorityRecheck=0, VIP=0;
-        for(int i=1;i<=numberOfCustomers;i++){
+        for(int i=0;i<numberOfCustomers;i++){
             System.out.printf("Now serving ticket %s\n",i+initialTicketNumber);
             served+=1;
             if((initialTicketNumber+i)%5==0) VIP+=1;
@@ -54,6 +54,7 @@ public class Main {
         TicketService ticketService = new TicketService();//created an object of TicketService class
         List<Ticket> tickets = null;
         String pathToTicketsFile = "src/main/java/queuedesk/tickets.txt";
+        String pathToJSONFile = "src/main/java/queuedesk/tickets.json";
         try {
             tickets = ticketService.loadFile(pathToTicketsFile);
         } catch (InvalidTicketDataException e) {
@@ -78,6 +79,13 @@ public class Main {
             System.out.println("Ticket counts by priority: " + ticketService.countTicketsByPriority());
         } catch (IllegalStateException e) {
             System.out.println("Error analyzing tickets: " + e.getMessage());
+        }
+
+        try{
+            ticketService.saveTicketsToJson(tickets, pathToJSONFile);
+            System.out.println("Tickets saved to JSON file: " + pathToJSONFile);
+        } catch (Exception e) {
+            System.out.println("Error saving tickets to JSON file: " + e.getMessage());
         }
         return;
     }

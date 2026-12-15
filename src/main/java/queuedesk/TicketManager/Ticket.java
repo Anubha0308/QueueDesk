@@ -5,7 +5,7 @@ import lombok.AccessLevel;
 import lombok.experimental.SuperBuilder;
 
 import java.time.Duration;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
@@ -40,11 +40,11 @@ public abstract class Ticket implements Comparable<Ticket>{
 
     @Setter(AccessLevel.NONE)
     @Builder.Default
-    private LocalDateTime createdAt=LocalDateTime.now();
+    private LocalDate createdAt=LocalDate.now();
 
     @Setter(AccessLevel.NONE)
     @Builder.Default
-    private LocalDateTime updatedAt=LocalDateTime.now();
+    private LocalDate updatedAt=LocalDate.now();
 
     //always at the time of ticket creation we do not know the assignee
     private String assignee = null;//logic wise intially assignee null hi hoga na jab ticket create hoga ig
@@ -81,7 +81,7 @@ public abstract class Ticket implements Comparable<Ticket>{
         return this.status.ordinal();
     }
     public long ageInHours(){
-        LocalDateTime currentTime= LocalDateTime.now();
+        LocalDate currentTime= LocalDate.now();
         Duration duration= Duration.between(this.createdAt,currentTime);
         return duration.toHours();
     }
@@ -91,7 +91,7 @@ public abstract class Ticket implements Comparable<Ticket>{
     }
 
     public void markUpdated() {
-        this.updatedAt = LocalDateTime.now();
+        this.updatedAt = LocalDate.now();
     }
 
     public static void ensureNextIdAfter(int id) {

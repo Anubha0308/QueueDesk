@@ -20,12 +20,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.time.LocalDate;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class TicketCsvStore {
@@ -61,7 +57,10 @@ public class TicketCsvStore {
         }
 
         try (CSVParser parser = CSVParser.parse(path, StandardCharsets.UTF_8, READ_FORMAT)) {
-            return parser.stream().map(this::fromRecord).toList();
+            return parser.stream()
+                    .filter(record -> !"type".equalsIgnoreCase(record.get("type")))
+                    .map(this::fromRecord)
+                    .toList();
         }
     }
 
@@ -98,11 +97,13 @@ public class TicketCsvStore {
         if (parent != null) {
             Files.createDirectories(parent);
         }
+        boolean writeHeader = Files.notExists(path) || Files.size(path) == 0;
+
         List<Ticket> tickets = loadAll();
         //check if the ticket with the same id already exists in the csv file or not
         for (Ticket ticket1 : tickets) {
             if (ticket1.getId() == ticket.getId()) {
-                throw new IllegalArgumentException("Ticket with ID " + ticket.getId() + " already exists in the CSV file.");
+                throw new IOException("Ticket with ID " + ticket.getId() + " already exists in the CSV file.");
             }
         }
 
@@ -111,13 +112,11 @@ public class TicketCsvStore {
                 StandardCharsets.UTF_8,
                 StandardOpenOption.CREATE,
                 StandardOpenOption.APPEND);
-             CSVPrinter printer = new CSVPrinter(writer, WRITE_FORMAT)) {
-                            printer.printRecord(toRecord(ticket));
-                        } catch (IOException e) {
-                            throw new UncheckedIOException(e);
-                        }
-        catch (UncheckedIOException e) {
-            throw e.getCause();
+             CSVPrinter printer = new CSVPrinter(writer, CSVFormat.DEFAULT)) {
+            if (writeHeader) {
+                printer.printRecord(Arrays.asList(HEADERS));
+            }
+            printer.printRecord(toRecord(ticket));
         }
     }
     private List<String> toRecord(Ticket ticket) {
@@ -156,8 +155,8 @@ public class TicketCsvStore {
     private Ticket fromRecord(CSVRecord record) {
         try {
             int id = Integer.parseInt(record.get("id"));
-            LocalDateTime createdAt = LocalDateTime.parse(record.get("createdAt"));
-            LocalDateTime updatedAt = LocalDateTime.parse(record.get("updatedAt"));
+            LocalDate createdAt = LocalDate.parse(record.get("createdAt"));
+            LocalDate updatedAt = LocalDate.parse(record.get("updatedAt"));
             Set<String> tags = record.get("tags").isEmpty()
                     ? new HashSet<>()
                     : Arrays.stream(record.get("tags").split("\u001F", -1)).collect(Collectors.toSet());
@@ -170,30 +169,27 @@ public class TicketCsvStore {
 
             Ticket ticket = switch (record.get("type")) {
                 case "BUG" -> BugTicket.builder()
-                        .id(id).title(title).description(description).requester(requester)
-                        .status(status).priority(priority).createdAt(createdAt).updatedAt(updatedAt)
-                        .assignee(assignee).tags(tags)
+                        .title(title).description(description)
+                        .priority(priority)
+                        .requester(requester)
                         .severity(Severity.valueOf(record.get("severity")))
                         .stepsToReproduce(nullable(record.get("stepsToReproduce")))
-                        .escalated(Boolean.parseBoolean(record.get("escalated")))
-                        .escalationLevel(integerOrZero(record.get("escalationLevel")))
                         .build();
                 case "FEATURE_REQUEST" -> FeatureRequestTicket.builder()
-                        .id(id).title(title).description(description).requester(requester)
-                        .status(status).priority(priority).createdAt(createdAt).updatedAt(updatedAt)
-                        .assignee(assignee).tags(tags)
+                        .title(title).description(description)
+                        .priority(priority)
+                        .requester(requester)
                         .votes(integerOrZero(record.get("votes")))
                         .businessJustification(nullable(record.get("businessJustification")))
                         .build();
                 case "ACCESS_REQUEST" -> AccessRequestTicket.builder()
-                        .id(id).title(title).description(description).requester(requester)
-                        .status(status).priority(priority).createdAt(createdAt).updatedAt(updatedAt)
-                        .assignee(assignee).tags(tags)
+                        .title(title).description(description)
+                        .priority(priority)
+                        .requester(requester)
                         .accessLevel(enumOrNull(AccessLevel.class, record.get("accessLevel")))
                         .systemName(nullable(record.get("systemName")))
-                        .escalated(Boolean.parseBoolean(record.get("escalated")))
-                        .escalationLevel(integerOrZero(record.get("escalationLevel")))
                         .build();
+
                 default -> throw new IllegalArgumentException("Unknown ticket type: " + record.get("type"));
             };
             Ticket.ensureNextIdAfter(id);

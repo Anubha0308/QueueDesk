@@ -24,7 +24,7 @@ public class TicketService {
     private final Generator reportGenerator = new Generator();
     private Repository<Ticket> ticketRepository;
     private final TicketAnalytics ticketAnalytics = new TicketAnalytics();
-    private TicketJsonStore ticketJsonStore;
+    private final TicketJsonStore ticketJsonStore = new TicketJsonStore();
 
     public TicketService() {
         this(DEFAULT_CSV_PATH);
@@ -74,18 +74,8 @@ public class TicketService {
         }
         return ticketAnalytics.countByPriority(ticketRepository.getAll());
     }
-    public void createJsonHandler(){
-        if(ticketJsonStore == null){
-            ticketJsonStore = new TicketJsonStore();
-        }
-        else{
-            throw new IllegalStateException("TicketJsonStore has already been created.");
-        }
-    }
-    public void saveTicketsToJsonFile(List<Ticket> tickets, String pathToSavedTicketsFile) {
-        if (ticketJsonStore == null) {
-            throw new IllegalStateException("TicketJsonStore has not been created, create it before saving tickets to JSON.");
-        }
+
+    public void saveTicketsToJson(List<Ticket> tickets, String pathToSavedTicketsFile) {
         ticketJsonStore.saveTicketsToJsonFile(tickets, pathToSavedTicketsFile);
     }
 }

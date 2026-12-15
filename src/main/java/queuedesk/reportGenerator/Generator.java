@@ -12,7 +12,7 @@ public class Generator {
         Objects.requireNonNull(tickets, "tickets must not be null");
         Objects.requireNonNull(date, "date must not be null");
         return tickets.stream()
-                .filter(ticket -> ticket.getUpdatedAt().toLocalDate().equals(date))
+                .filter(ticket -> ticket.getUpdatedAt().isEqual(date))
                 .toList();
     }
 }

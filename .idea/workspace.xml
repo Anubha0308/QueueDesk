@@ -11,8 +11,11 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/queuedesk/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/queuedesk/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/queuedesk/TicketManager/Ticket.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/queuedesk/TicketManager/Ticket.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/queuedesk/reportGenerator/Generator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/queuedesk/reportGenerator/Generator.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/queuedesk/service/TicketService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/queuedesk/service/TicketService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/queuedesk/ticketRepository/TicketCsvStoreTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/queuedesk/ticketRepository/TicketCsvStore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/queuedesk/ticketRepository/TicketCsvStore.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/queuedesk/ticketRepository/ticket_db/ticket_db.csv" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/queuedesk/ticketRepository/ticket_db/ticket_db.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/queuedesk/service/TicketServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/queuedesk/service/TicketServiceTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -97,7 +100,7 @@
     &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.tabs&quot;
   }
 }</component>
-  <component name="RunManager" selected="JUnit.TicketServiceTest">
+  <component name="RunManager" selected="Application.Main">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="queuedesk.Main" />
       <module name="QueueDesk" />
@@ -128,8 +131,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.TicketServiceTest" />
         <item itemvalue="Application.Main" />
+        <item itemvalue="JUnit.TicketServiceTest" />
       </list>
     </recent_temporary>
   </component>
